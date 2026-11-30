@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Timeboxing | Roeland</title>
+    <meta name="description" content="Timeboxing tool gemaakt door Roeland Lenoir">
+    <meta name="theme-color" content="#371611">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icon.svg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <main id="overview-view">
+        <div class="overview-container">
+            <section class="header">
+                <h1>Timeboxing</h1>
+                <p>Kies, focus, go</p>
+            </section>
+
+            <section class="taak-maken">
+                <form id="taak-form">
+                    <div class="veld-groep">
+                        <label for="taak">Dit ga ik doen:</label>
+                        <input type="text" name="taak" id="taak" placeholder="Focus-taak" required>
+                    </div>
+                    <div class="veld-groep">
+                        <label for="tijd">Tijd voor taak (min):</label>
+                        <input type="number" min="1" max="240" step="1" name="tijd" id="tijd" placeholder="20" required>
+                    </div>
+                    <button type="submit">Toevoegen</button>
+                </form>
+            </section>
+
+            <section class="taak-display">
+                <table id="taken-tabel">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="col-grip" aria-label="Volgorde"></th>
+                            <th scope="col">Taak</th>
+                            <th scope="col">Tijd</th>
+                            <th scope="col">Start</th>
+                            <th scope="col" class="col-actie" aria-label="Verwijderen"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="taken-tbody"></tbody>
+                </table>
+            </section>
+
+            <section class="voltooid-sectie">
+                <details id="voltooid-details">
+                    <summary>Voltooide taken (<span id="voltooid-teller">0</span>)</summary>
+                    <table id="voltooid-tabel">
+                        <thead>
+                            <tr>
+                                <th scope="col">Taak</th>
+                                <th scope="col">Tijd</th>
+                                <th scope="col" class="col-actie" aria-label="Verwijderen"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="voltooid-tbody"></tbody>
+                    </table>
+                </details>
+            </section>
+        </div>
+    </main>
+
+    <section class="focus-view" id="focus-view" aria-live="polite">
+        <h2 id="focus-taak-naam">Taak naam</h2>
+        <p id="focus-timer" class="focus-timer" title="Klik om te pauzeren of hervatten">20:00</p>
+
+        <div id="opnieuw-inplannen-box" class="opnieuw-inplannen-box" hidden>
+            <label for="extra-minuten">Extra minuten:</label>
+            <input type="number" id="extra-minuten" min="1" max="240" step="1" placeholder="10">
+            <button type="button" id="btn-opnieuw-inplannen">Nog eens inplannen</button>
+        </div>
+
+        <div class="buttons-focus">
+            <button type="button" id="btn-klaar">Klaar</button>
+            <button type="button" id="btn-stop">Stop</button>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
