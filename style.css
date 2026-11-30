@@ -3,7 +3,6 @@
     --bruin-licht: #4a2019;
     --geel: #dcb64c;
     --paars: #beaad2;
-    --klaar-kleur: #ff6b57;
     color-scheme: dark;
 }
 
@@ -259,7 +258,7 @@ td {
 
 .delete-btn:hover {
     background: transparent;
-    color: var(--klaar-kleur);
+    color: var(--paars);
 }
 
 .icon-svg {
