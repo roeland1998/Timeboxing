@@ -136,7 +136,7 @@ button:active {
 .veld-groep {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.65rem;
+    gap: 0.5rem;
     align-items: center;
     justify-content: center;
 }
@@ -175,6 +175,12 @@ input:active {
     display: flex;
     flex-direction: column;
     align-items: center;
+}
+
+.taak-display button {
+    border: 1px solid var(--geel);
+    color: var(--geel);
+    background-color: var(--bruin);
 }
 
 table {
