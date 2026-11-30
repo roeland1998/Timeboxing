@@ -177,10 +177,15 @@ input:active {
     align-items: center;
 }
 
-.taak-display button {
+.taak-display button:not(.grip-btn):not(.delete-btn) {
     border: 1px solid var(--geel);
     color: var(--geel);
     background-color: var(--bruin);
+}
+
+.taak-display button:not(.grip-btn):not(.delete-btn):hover {
+    background-color: var(--geel);
+    color: var(--bruin);
 }
 
 table {
