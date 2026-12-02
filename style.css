@@ -3,6 +3,14 @@
     --bruin-licht: #fdf4eb;
     --geel: #874800;
     --paars: #5F85FF;
+    --klaar-kleur: var(--geel);
+    --scrollbar-kleur: #cfb8a1;
+    --input-achtergrond: #dcb64c33;
+    --placeholder-kleur: #87480088;
+    --tabel-header-rand: #87480088;
+    --tabel-rij-rand: #512b0088;
+    --zwevend-knop-hover: #a2b6f6;
+    --transparant: transparent;
     color-scheme: dark;
 }
 
@@ -19,7 +27,7 @@
 /* Custom scrollbars in app-palet */
 * {
     scrollbar-width: thin;
-    scrollbar-color: #dcb64c55 var(--bruin);
+    scrollbar-color: var(--scrollbar-kleur) var(--bruin);
 }
 
 ::-webkit-scrollbar {
@@ -32,7 +40,7 @@
 }
 
 ::-webkit-scrollbar-thumb {
-    background-color: #dcb64c55;
+    background-color: var(--scrollbar-kleur);
     border-radius: 999px;
     border: 2px solid var(--bruin);
 }
@@ -142,10 +150,10 @@ button:active {
 }
 
 input {
-    border: 1px solid transparent;
+    border: 1px solid var(--transparant);
     border-radius: 10px;
     color: var(--geel);
-    background-color: #dcb64c33;
+    background-color: var(--input-achtergrond);
     padding: 12px 16px;
     line-height: 1.2;
     font-size: clamp(1.05rem, 2vw, 1.45rem);
@@ -166,7 +174,7 @@ input:active {
 }
 
 ::placeholder {
-    color: #dcb64c99;
+    color: var(--placeholder-kleur);
 }
 
 .taak-display {
@@ -199,12 +207,12 @@ th {
     line-height: 1.2;
     font-size: clamp(1.05rem, 1.8vw, 1.35rem);
     padding: 12px 10px;
-    border-bottom: 1px solid #dcb64c40;
+    border-bottom: 1px solid var(--tabel-header-rand);
 }
 
 td {
     padding: 12px 10px;
-    border-bottom: 1px solid #dcb64c22;
+    border-bottom: 1px solid var(--tabel-rij-rand);
     vertical-align: middle;
 }
 
@@ -223,7 +231,7 @@ td {
 }
 
 .grip-btn {
-    background: transparent;
+    background: var(--transparant);
     color: var(--geel);
     padding: 6px;
     display: inline-flex;
@@ -234,7 +242,7 @@ td {
 }
 
 .grip-btn:hover {
-    background: transparent;
+    background: var(--transparant);
     color: var(--paars);
 }
 
@@ -248,7 +256,7 @@ td {
 }
 
 .delete-btn {
-    background: transparent;
+    background: var(--transparant);
     color: var(--geel);
     padding: 6px;
     display: inline-flex;
@@ -268,7 +276,7 @@ td {
 }
 
 .delete-btn:hover {
-    background: transparent;
+    background: var(--transparant);
     color: var(--paars);
 }
 
@@ -400,8 +408,8 @@ td {
     align-items: center;
     justify-content: center;
     color: var(--paars);
-    background: transparent;
-    border: 1px solid transparent;
+    background: var(--transparant);
+    border: 1px solid var(--transparant);
     border-radius: 50%;
 }
 
@@ -412,7 +420,7 @@ td {
 
 .floating-window-button:hover {
     color: var(--geel);
-    background: #beaad222;
+    background: var(--zwevend-knop-hover);
 }
 
 .floating-window-button:focus-visible {
