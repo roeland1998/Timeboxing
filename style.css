@@ -385,6 +385,46 @@ td {
     display: none;
 }
 
+.floating-window-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.floating-window-button {
+    width: 44px;
+    height: 44px;
+    padding: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--paars);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 50%;
+}
+
+.floating-window-button svg {
+    width: 100%;
+    height: 100%;
+}
+
+.floating-window-button:hover {
+    color: var(--geel);
+    background: #beaad222;
+}
+
+.floating-window-button:focus-visible {
+    outline: 2px solid var(--geel);
+    outline-offset: 2px;
+}
+
+.floating-window-controls p {
+    margin: 0;
+    font-size: 0.95rem;
+}
+
 .buttons-focus {
     display: flex;
     flex-wrap: wrap;
@@ -396,6 +436,68 @@ td {
 .focus-view .buttons-focus button {
     font-size: clamp(1.3rem, 3.5vw, 2rem);
     padding: 16px 32px;
+}
+
+.focus-pip-window {
+    min-width: 0;
+    min-height: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.pip-card {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    text-align: center;
+}
+
+.pip-task {
+    max-width: 100%;
+    margin: 0;
+    overflow: hidden;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pip-timer {
+    margin: 0;
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.pip-timer.is-paused {
+    opacity: 0.6;
+}
+
+.pip-timer.is-finished {
+    color: var(--klaar-kleur);
+    animation: knipperen 1s infinite;
+}
+
+.pip-controls {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.pip-controls button {
+    padding: 7px 12px;
+    font-size: 0.95rem;
+}
+
+.pip-controls button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
 }
 
 /* Touch-apparaten: prullenbak altijd zichtbaar omdat hover niet bestaat */

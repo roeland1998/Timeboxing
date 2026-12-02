@@ -16,10 +16,13 @@ const extraMinutenInputEl = document.getElementById("extra-minuten");
 const btnOpnieuwInplannen = document.getElementById("btn-opnieuw-inplannen");
 const btnKlaar = document.getElementById("btn-klaar");
 const btnStop = document.getElementById("btn-stop");
+const btnZwevendVenster = document.getElementById("btn-zwevend-venster");
+const zwevendVensterMeldingEl = document.getElementById("zwevend-venster-melding");
 
 let state = loadState();
 let activeSession = null;
 let draggedTaskId = null;
+let floatingWindow = null;
 
 function createDefaultState() {
     return {
@@ -262,6 +265,90 @@ function updateFocusUI() {
     const isFinished = activeSession.remainingSeconds <= 0;
     focusTimerEl.classList.toggle("is-finished", isFinished);
     opnieuwBoxEl.hidden = !isFinished;
+    updateFloatingWindow();
+}
+
+function updateFloatingWindow() {
+    if (!floatingWindow || !activeSession) return;
+
+    const timerEl = floatingWindow.document.querySelector(".pip-timer");
+    const toggleButton = floatingWindow.document.querySelector(".pip-toggle");
+    if (!timerEl || !toggleButton) return;
+
+    timerEl.textContent = formatSeconds(activeSession.remainingSeconds);
+    timerEl.classList.toggle("is-paused", activeSession.isPaused && activeSession.remainingSeconds > 0);
+    timerEl.classList.toggle("is-finished", activeSession.remainingSeconds <= 0);
+    toggleButton.textContent = activeSession.isPaused ? "Hervatten" : "Pauzeren";
+    toggleButton.disabled = activeSession.remainingSeconds <= 0;
+}
+
+async function openFloatingWindow() {
+    if (!activeSession) return;
+
+    if (!("documentPictureInPicture" in window)) {
+        zwevendVensterMeldingEl.textContent = "Zwevende vensters worden niet ondersteund in deze browser.";
+        return;
+    }
+
+    try {
+        floatingWindow = await window.documentPictureInPicture.requestWindow({
+            width: 360,
+            height: 190
+        });
+
+        const pipDocument = floatingWindow.document;
+        pipDocument.title = "Timeboxing";
+        const stylesheet = pipDocument.createElement("link");
+        stylesheet.rel = "stylesheet";
+        stylesheet.href = document.querySelector('link[rel="stylesheet"]').href;
+        pipDocument.head.appendChild(stylesheet);
+        pipDocument.body.classList.add("focus-pip-window");
+
+        const card = pipDocument.createElement("main");
+        card.className = "pip-card";
+
+        const taskName = pipDocument.createElement("p");
+        taskName.className = "pip-task";
+        taskName.textContent = focusTaakNaamEl.textContent;
+
+        const timer = pipDocument.createElement("p");
+        timer.className = "pip-timer";
+
+        const controls = pipDocument.createElement("div");
+        controls.className = "pip-controls";
+
+        const toggleButton = pipDocument.createElement("button");
+        toggleButton.className = "pip-toggle";
+        toggleButton.type = "button";
+        toggleButton.addEventListener("click", toggleFocusPause);
+
+        const closeButton = pipDocument.createElement("button");
+        closeButton.className = "pip-close";
+        closeButton.type = "button";
+        closeButton.textContent = "Sluiten";
+        closeButton.addEventListener("click", () => floatingWindow?.close());
+
+        controls.append(toggleButton, closeButton);
+        card.append(taskName, timer, controls);
+        pipDocument.body.appendChild(card);
+
+        const currentWindow = floatingWindow;
+        currentWindow.addEventListener("pagehide", () => {
+            if (floatingWindow === currentWindow) floatingWindow = null;
+        });
+
+        zwevendVensterMeldingEl.textContent = "";
+        updateFloatingWindow();
+    } catch (error) {
+        floatingWindow = null;
+        zwevendVensterMeldingEl.textContent = `Zwevend venster openen is niet gelukt: ${error.message}`;
+    }
+}
+
+function toggleFocusPause() {
+    if (!activeSession || activeSession.remainingSeconds <= 0) return;
+    activeSession.isPaused = !activeSession.isPaused;
+    updateFocusUI();
 }
 
 function clearSessionInterval() {
@@ -309,6 +396,8 @@ function startFocusSession(taskId) {
 
 function exitFocusView() {
     clearSessionInterval();
+    floatingWindow?.close();
+    floatingWindow = null;
     activeSession = null;
     focusTimerEl.classList.remove("is-paused", "is-finished");
     opnieuwBoxEl.hidden = true;
@@ -316,11 +405,8 @@ function exitFocusView() {
     overviewEl.style.display = "";
 }
 
-focusTimerEl.addEventListener("click", () => {
-    if (!activeSession || activeSession.remainingSeconds <= 0) return;
-    activeSession.isPaused = !activeSession.isPaused;
-    updateFocusUI();
-});
+focusTimerEl.addEventListener("click", toggleFocusPause);
+btnZwevendVenster.addEventListener("click", openFloatingWindow);
 
 btnStop.addEventListener("click", () => {
     if (!activeSession) return;
