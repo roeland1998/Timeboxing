@@ -278,7 +278,7 @@ function updateFloatingWindow() {
     timerEl.textContent = formatSeconds(activeSession.remainingSeconds);
     timerEl.classList.toggle("is-paused", activeSession.isPaused && activeSession.remainingSeconds > 0);
     timerEl.classList.toggle("is-finished", activeSession.remainingSeconds <= 0);
-    toggleButton.textContent = "❚❚";
+    toggleButton.textContent = "✔";
     toggleButton.setAttribute("aria-label", activeSession.isPaused ? "Hervatten" : "Pauzeren");
     toggleButton.disabled = activeSession.remainingSeconds <= 0;
 }
