@@ -278,7 +278,8 @@ function updateFloatingWindow() {
     timerEl.textContent = formatSeconds(activeSession.remainingSeconds);
     timerEl.classList.toggle("is-paused", activeSession.isPaused && activeSession.remainingSeconds > 0);
     timerEl.classList.toggle("is-finished", activeSession.remainingSeconds <= 0);
-    toggleButton.textContent = activeSession.isPaused ? "Hervatten" : "Pauzeren";
+    toggleButton.textContent = "❚❚";
+    toggleButton.setAttribute("aria-label", activeSession.isPaused ? "Hervatten" : "Pauzeren");
     toggleButton.disabled = activeSession.remainingSeconds <= 0;
 }
 
@@ -298,6 +299,11 @@ async function openFloatingWindow() {
 
         const pipDocument = floatingWindow.document;
         pipDocument.title = "Timeboxing";
+        const themeColor = pipDocument.createElement("meta");
+        themeColor.name = "theme-color";
+        themeColor.content = "#371611";
+        pipDocument.head.appendChild(themeColor);
+
         const stylesheet = pipDocument.createElement("link");
         stylesheet.rel = "stylesheet";
         stylesheet.href = document.querySelector('link[rel="stylesheet"]').href;
@@ -320,12 +326,14 @@ async function openFloatingWindow() {
         const toggleButton = pipDocument.createElement("button");
         toggleButton.className = "pip-toggle";
         toggleButton.type = "button";
+        toggleButton.title = "Pauzeren of hervatten";
         toggleButton.addEventListener("click", toggleFocusPause);
 
         const closeButton = pipDocument.createElement("button");
         closeButton.className = "pip-close";
         closeButton.type = "button";
-        closeButton.textContent = "Sluiten";
+        closeButton.textContent = "✖";
+        closeButton.setAttribute("aria-label", "Sluiten");
         closeButton.addEventListener("click", () => floatingWindow?.close());
 
         controls.append(toggleButton, closeButton);
