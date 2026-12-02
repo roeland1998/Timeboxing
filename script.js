@@ -272,15 +272,11 @@ function updateFloatingWindow() {
     if (!floatingWindow || !activeSession) return;
 
     const timerEl = floatingWindow.document.querySelector(".pip-timer");
-    const toggleButton = floatingWindow.document.querySelector(".pip-toggle");
-    if (!timerEl || !toggleButton) return;
+    if (!timerEl) return;
 
     timerEl.textContent = formatSeconds(activeSession.remainingSeconds);
     timerEl.classList.toggle("is-paused", activeSession.isPaused && activeSession.remainingSeconds > 0);
     timerEl.classList.toggle("is-finished", activeSession.remainingSeconds <= 0);
-    toggleButton.textContent = "✔";
-    toggleButton.setAttribute("aria-label", activeSession.isPaused ? "Hervatten" : "Pauzeren");
-    toggleButton.disabled = activeSession.remainingSeconds <= 0;
 }
 
 async function openFloatingWindow() {
@@ -323,11 +319,13 @@ async function openFloatingWindow() {
         const controls = pipDocument.createElement("div");
         controls.className = "pip-controls";
 
-        const toggleButton = pipDocument.createElement("button");
-        toggleButton.className = "pip-toggle";
-        toggleButton.type = "button";
-        toggleButton.title = "Pauzeren of hervatten";
-        toggleButton.addEventListener("click", toggleFocusPause);
+        const completeButton = pipDocument.createElement("button");
+        completeButton.className = "pip-complete";
+        completeButton.type = "button";
+        completeButton.textContent = "✔";
+        completeButton.title = "Taak als klaar markeren";
+        completeButton.setAttribute("aria-label", "Taak als klaar markeren");
+        completeButton.addEventListener("click", completeActiveTask);
 
         const closeButton = pipDocument.createElement("button");
         closeButton.className = "pip-close";
@@ -336,7 +334,7 @@ async function openFloatingWindow() {
         closeButton.setAttribute("aria-label", "Sluiten");
         closeButton.addEventListener("click", () => floatingWindow?.close());
 
-        controls.append(toggleButton, closeButton);
+        controls.append(completeButton, closeButton);
         card.append(taskName, timer, controls);
         pipDocument.body.appendChild(card);
 
@@ -428,6 +426,10 @@ btnStop.addEventListener("click", () => {
 });
 
 btnKlaar.addEventListener("click", () => {
+    completeActiveTask();
+});
+
+function completeActiveTask() {
     if (!activeSession) return;
     const taskIndex = state.tasks.findIndex((t) => t.id === activeSession.taskId);
     if (taskIndex !== -1) {
@@ -443,7 +445,7 @@ btnKlaar.addEventListener("click", () => {
         renderCompleted();
     }
     exitFocusView();
-});
+}
 
 btnOpnieuwInplannen.addEventListener("click", () => {
     if (!activeSession || activeSession.remainingSeconds > 0) return;
